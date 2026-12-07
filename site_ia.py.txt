@@ -1,0 +1,108 @@
+
+import streamlit as st
+
+# CONFIGURATION
+st.set_page_config(
+    page_title="NEXORA",
+    page_icon="✦",
+    layout="wide",
+    initial_sidebar_state="expanded"
+)
+
+# DESIGN
+st.markdown("""
+<style>
+.stApp {
+    background: linear-gradient(135deg, #090919, #15102b, #101b35);
+    color: white;
+}
+[data-testid="stSidebar"] {
+    background: #100e22;
+    border-right: 1px solid #34245d;
+}
+h1 {
+    color: #b99aff;
+    font-size: 48px !important;
+}
+h2, h3 {
+    color: #d7c6ff;
+}
+.stButton button {
+    background: linear-gradient(90deg, #7138d8, #2878df);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 20px;
+}
+.stTextInput input {
+    background-color: #211b38;
+    color: white;
+    border: 1px solid #6545a8;
+    border-radius: 10px;
+}
+</style>
+""", unsafe_allow_html=True)
+
+# MÉMOIRE DE SESSION
+if "messages" not in st.session_state:
+    st.session_state.messages = []
+
+# BARRE LATÉRALE
+with st.sidebar:
+    st.markdown("# ✦ NEXORA")
+    st.caption("Votre intelligence artificielle")
+
+    st.divider()
+
+    if st.button("＋ Nouvelle conversation", use_container_width=True):
+        st.session_state.messages = []
+        st.rerun()
+
+    st.markdown("### ⚙️ Réglages")
+
+    modele = st.selectbox(
+        "Modèle IA",
+        ["Llama 3.2", "Qwen 3"]
+    )
+
+    st.markdown("### 🌌 Espace personnel")
+    st.caption("Historique bientôt disponible")
+
+    st.divider()
+    st.caption("NEXORA • Version 0.1")
+
+# PAGE PRINCIPALE
+st.title("✦ NEXORA")
+st.subheader("L'intelligence artificielle qui vous accompagne.")
+
+st.markdown("""
+Bienvenue dans votre espace personnel.
+
+Posez une question, échangez avec votre IA
+et construisez vos projets avec NEXORA.
+""")
+
+st.divider()
+
+# AFFICHAGE DES MESSAGES
+for message in st.session_state.messages:
+    with st.chat_message(message["role"]):
+        st.markdown(message["content"])
+
+# ZONE DE DISCUSSION
+question = st.chat_input("Écrivez votre message à NEXORA...")
+
+if question:
+    st.session_state.messages.append({
+        "role": "user",
+        "content": question
+    })
+
+    with st.chat_message("user"):
+        st.markdown(question)
+
+    with st.chat_message("assistant"):
+        st.markdown(
+            "✨ NEXORA est en construction. "
+            "Son intelligence artificielle sera connectée à cette interface dans la prochaine étape."
+        )
